@@ -43,6 +43,14 @@ Check("rekordbox: never writes the app's file", FileRead(live) = "K3" && InStr(r
 Put(live, "L5")
 r := MapSyncOne(1, f, false)
 Check("both changed: nothing copied", FileRead(live) = "L5" && FileRead(kit) = "K4" && InStr(r, "both changed"), r)
+; Two PCs share knob.ini on the USB, each with its own VirtualDJ file (2026-12-07 bug).
+Put(live, "OLD"), Put(kit, "OLD"), MapSyncOne(1, f, false)                ; this PC: in sync with OLD
+Put(kit, "NEW"), iniPending["sync`nOTHERPC-file1"] := FileCrc(kit)       ; the other PC synced NEW
+r := MapSyncOne(1, f, false)
+Check("other PC's record ignored: the kit's new file comes in, the old one never goes out", FileRead(live) = "NEW" && FileRead(kit) = "NEW", r)
+Put(live, "OLD"), Put(kit, "NEW"), IniWrite(FileCrc(live), INI, "sync", "file2")   ; only the old shared record, in knob.ini
+r := MapSyncOne(2, f, false)
+Check("old shared record still read once (upgrade)", FileRead(live) = "NEW", r)
 Check("app file missing: says so", InStr(MapSyncOne(1, ["x", d "\none.xml", kit, "a.exe", true], false), "not installed"))
 DirDelete(d, true)
 FileAppend(out "fails=" fails "`n", "*")

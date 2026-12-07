@@ -1467,14 +1467,17 @@ MapSyncOne(i, f, force) {
         return "kit copy missing (kit not reachable?)"
     global iniPending
     hL := FileCrc(live), hK := FileCrc(kit)
-    base := iniPending.Has("sync`nfile" i) ? iniPending["sync`nfile" i] : IniRead(INI, "sync", "file" i, "")
+    ; Per PC: each PC's VirtualDJ has its own file, but knob.ini travels on the USB. A shared
+    ; record made the Laptop's old mapping look like a fresh edit (2026-12-07). Old shared key = first look.
+    key := A_ComputerName "-file" i
+    base := iniPending.Has("sync`n" key) ? iniPending["sync`n" key] : IniRead(INI, "sync", key, IniRead(INI, "sync", "file" i, ""))
     if (hL = hK) {
         if (base != hL)
-            SaveIni("file" i, hL, "sync")
+            SaveIni(key, hL, "sync")
         return "in sync"
     }
     if (hK = base || force) {   ; changed in the app (or the user chose the app's copy)
-        SyncCopy(live, kit), SaveIni("file" i, hL, "sync")
+        SyncCopy(live, kit), SaveIni(key, hL, "sync")
         Log("sync: " name " -> kit")
         return "your change was copied to the kit  (" FormatTime(, "HH:mm") ")"
     }
@@ -1484,7 +1487,7 @@ MapSyncOne(i, f, force) {
             syncWaitExe := exe
             return "newer in the kit: close " StrReplace(exe, ".exe") " to update it"
         }
-        SyncCopy(kit, live), SaveIni("file" i, hK, "sync")
+        SyncCopy(kit, live), SaveIni(key, hK, "sync")
         Log("sync: kit -> " name)
         return "updated from the kit  (" FormatTime(, "HH:mm") ")"
     }
