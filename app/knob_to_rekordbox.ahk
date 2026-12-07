@@ -457,6 +457,7 @@ global vdjDark := [A_TickCount, A_TickCount]   ; when each play button was last 
 global vdjPlayWarned := false
 global vdjPlay := [false, false]   ; each deck's last known play state
 global vdjSel := 0                 ; selected deck (1, 2), 0 = can't tell
+global vdjSelLast := 1             ; the last deck seen selected (stems, when it can't tell now)
 SetTimer(VdjWatch, 50)
 
 ; All screen reading happens here, never on a click: a PixelGetColor takes
@@ -464,7 +465,7 @@ SetTimer(VdjWatch, 50)
 ; loop (video 2026-10-31). So one read a tick, each point every 200 ms;
 ; while the knob moves only the selected deck's play button is read.
 VdjWatch() {
-    global VDJ_DECK_PTS, vdjDark, vdjSel, vdjPlayWarned, touching
+    global VDJ_DECK_PTS, vdjDark, vdjSel, vdjSelLast, vdjPlayWarned, touching
     static tick := 0, a := "?", b := "?", px := ["?", "?"], bad := 0
     if !WinActive("ahk_exe virtualdj.exe") {
         vdjDark := [A_TickCount, A_TickCount]
@@ -488,10 +489,12 @@ VdjWatch() {
     if (n <= 2)
         px[n] := VdjPlaySample(n)
     else if (n = 3)
-        a := VdjPixel(VDJ_DECK_PTS[1])
+        a := VdjDeckPixel(1)
     else {
-        b := VdjPixel(VDJ_DECK_PTS[2])
+        b := VdjDeckPixel(2)
         vdjSel := (a = "?" || b = "?" || a = b) ? 0 : (a = "lit" ? 1 : 2)
+        if vdjSel
+            vdjSelLast := vdjSel
         bad := (!vdjSel || px[vdjSel] = "?") ? bad + 1 : 0
         if (bad >= 10 && !vdjPlayWarned) {   ; 2 s: a popup window isn't a changed skin
             vdjPlayWarned := true
@@ -682,8 +685,8 @@ global VDJ_STEM_BRAKE := [0x5F, 0x69], VDJ_STEM_MUTE := [0x64, 0x6E]
 ; the press; the mute goes to that deck even if the selection changes meanwhile.
 global STEM_BRAKE_MS := 450   ; a turntable stop (Technics brake ~450 ms)
 StemDeck() {
-    global vdjSel
-    return vdjSel ? vdjSel : (VdjReadSelectedDeck() || 1)
+    global vdjSel, vdjSelLast
+    return vdjSel ? vdjSel : (VdjReadSelectedDeck() || vdjSelLast)
 }
 StemPress(k) {
     global stemOff, stemBraking, eqKeys, VDJ_STEM_BRAKE, VDJ_STEM_MUTE, STEM_BRAKE_MS
@@ -1349,9 +1352,20 @@ CutHold(down) {
 ; Which deck is selected: the lit A / B label. Runs on the hotkey thread, so
 ; one ~6 ms pixel read here won't stall jog sends.
 VdjReadSelectedDeck() {
-    global VDJ_DECK_PTS
-    a := VdjPixel(VDJ_DECK_PTS[1]), b := VdjPixel(VDJ_DECK_PTS[2])
+    a := VdjDeckPixel(1), b := VdjDeckPixel(2)
     return (a = "?" || b = "?" || a = b) ? 0 : (a = "lit" ? 1 : 2)
+}
+
+; A deck's A / B box, read at two heights: on the PC (1920 x 1040) the
+; Laptop's point (330/1528) lands just above the box, so every stem went to
+; deck 1 (2026-12-07); 0.26 of the height is inside it on both screens.
+VdjDeckPixel(i) {
+    global VDJ_DECK_PTS
+    p := VdjPixel(VDJ_DECK_PTS[i])
+    if (p = "lit")
+        return p
+    q := VdjPixel([VDJ_DECK_PTS[i][1], 0.26])
+    return q = "lit" ? q : (p = "dark" || q = "dark") ? "dark" : "?"
 }
 
 CutModeNext() {

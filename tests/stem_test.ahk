@@ -2,7 +2,7 @@
 #Include stem_block.ahk
 ; Stems: brake -> mute after STEM_BRAKE_MS, per deck, cancel during the brake. Run mk_block.py first.
 OnError((e, *) => (FileAppend("ERROR " e.Message " line " e.Line "`n", "*"), ExitApp(3)))
-global vdjSel := 1, eqKeys := false, sent := "", fails := 0, out := ""
+global vdjSel := 1, vdjSelLast := 1, eqKeys := false, sent := "", fails := 0, out := ""
 VdjSend(cc, v) {
     global sent
     sent .= cc "=" v " "
@@ -39,6 +39,9 @@ Press(4), Sleep(100), Press(4), Sleep(600)
 Check("press during the brake cancels it, no mute", Take() = "98=127 98=127" && stemOff[1][4] = 0)
 StemPress(2), StemPress(2)
 Check("key repeat ignored", Take() = "96=127", sent), StemPress(-2), Sleep(600), Take()
+vdjSel := 0, vdjSelLast := 2, Press(1), Sleep(600)
+Check("deck can't be read: the last deck seen (B), not deck 1", Take() = "105=127 110=127 105=127")
+Press(1), Take(), vdjSel := 1
 eqKeys := true, Press(5)
 Check("EQ mode: stems ignored", Take() = "")
 FileAppend(out "fails=" fails "`n", "*")
