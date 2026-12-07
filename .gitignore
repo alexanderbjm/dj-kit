@@ -12,3 +12,10 @@ app/knob_native.exe
 installers/
 # made by tests/mk_block.py from the script
 tests/*_block.ahk
+# kept on the kit, not in the repo: dev notes, the unfinished native port,
+# the audio measuring harness, an unused launcher
+AGENTS.md
+CLAUDE.md
+rust/
+tests/audio/
+VDJ-Official-Login.cmd

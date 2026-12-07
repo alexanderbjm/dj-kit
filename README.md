@@ -65,12 +65,10 @@ All the keys, the settings window and the details are in **[README.txt](README.t
 | `virtualdj/` | VirtualDJ keyboard + knob mappings |
 | `rekordbox/` | the DDJ-SX mapping for rekordbox |
 | `tests/` | automated checks (see below) |
-| `rust/` | an unfinished native port, not used |
 
 Your own settings live in `app\knob.ini`, created on first run and not in the repo.
 
 ## For developers
 
 The script is AutoHotkey v2. Run `python tests\mk_block.py`, then each `tests\*_test.ahk`
-with AutoHotkey; each prints `PASS` / `FAIL` lines. `AGENTS.md` is the change log, with what
-was measured and why.
+with AutoHotkey; each prints `PASS` / `FAIL` lines.

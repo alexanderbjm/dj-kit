@@ -505,9 +505,21 @@ VdjWatch() {
     }
 }
 
+; VirtualDJ's layout isn't uniform: on a wider window (the PC, 1920 x 1040)
+; the play buttons sit lower than on the Laptop (2560 x 1528), where 710/1528
+; reads the background and no deck ever looks playing. Measured on the PC
+; 2026-12-07: play buttons span 0.50-0.52 of the height.
+VdjPlayPt(i) {
+    global VDJ_PLAY_PTS
+    try WinGetClientPos(, , &w, &h, "A")
+    catch
+        return VDJ_PLAY_PTS[i]
+    return (w && h / w < 0.57) ? [VDJ_PLAY_PTS[i][1], 0.511] : VDJ_PLAY_PTS[i]
+}
+
 VdjPlaySample(i) {
     global VDJ_PLAY_PTS, vdjDark, vdjPlay
-    px := VdjPixel(VDJ_PLAY_PTS[i])
+    px := VdjPixel(VdjPlayPt(i))
     if (px != "lit")
         vdjDark[i] := A_TickCount
     vdjPlay[i] := VdjPlayNext(vdjPlay[i], px, A_TickCount - vdjDark[i])
