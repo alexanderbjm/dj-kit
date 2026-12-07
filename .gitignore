@@ -1,0 +1,14 @@
+# backups made before every change (*.djkit-<stamp>.bak)
+*.bak
+# per-PC settings and state, written by the script
+app/knob.ini
+# scratch output
+*.err
+*.out
+build.log
+# build output and third-party installers
+rust/target/
+app/knob_native.exe
+installers/
+# made by tests/mk_block.py from the script
+tests/*_block.ahk

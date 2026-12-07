@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper device="SIMPLE_MIDI_0_0" version="850" date="2026-09-21">
+	<map value="0-JOG32" action="touchwheel_touch ? param_multiply 0.03175 &amp; touchwheel : play ? param_multiply 0.635 &amp; touchwheel : param_multiply 0.0635 &amp; touchwheel" />
+	<map value="0-JOG34" action="param_smaller 0 ? touchwheel_touch on : touchwheel_touch off" />
+	<map value="0-ENCODER50" action="param_bigger 0 ? browser_scroll +1 : browser_scroll -1" />
+	<map value="0-JOG51" action="browser_scroll -1" />
+	<map value="0-ENCODER52" action="browser_window &apos;folders,songs&apos;" />
+	<map value="0-JOG50" action="browser_scroll +1" />
+	<map value="0-JOG52" action="browser_window &apos;folders,songs&apos;" />
+	<map value="0-JOG53" action="param_smaller 0 ? deck left mute on : deck left mute off" />
+	<map value="0-JOG54" action="param_smaller 0 ? deck right mute on : deck right mute off" />
+	<map value="0-JOG55" action="crossfader 50%" />
+	<map value="0-SLIDER57" action="crossfader" />
+	<map value="0-JOG59" action="param_smaller 0 ? set &apos;$eqkeys&apos; 1 : set &apos;$eqkeys&apos; 0" />
+	<map value="0-JOG60" action="param_smaller 0 ? effect_active 1 on : effect_active 1 off" />
+	<map value="0-JOG61" action="param_smaller 0 ? effect_active 2 on : effect_active 2 off" />
+	<map value="0-JOG62" action="param_smaller 0 ? effect_active 3 on : effect_active 3 off" />
+	<map value="0-JOG63" action="param_smaller 0 ? effect_active 4 on : effect_active 4 off" />
+	<map value="0-JOG64" action="param_smaller 0 ? effect_active 5 on : effect_active 5 off" />
+	<map value="0-JOG65" action="param_smaller 0 ? effect_active 6 on : effect_active 6 off" />
+	<map value="0-JOG66" action="effect_active 1 on ? effect_active 1 off : effect_active 1 on" />
+	<map value="0-JOG67" action="effect_active 2 on ? effect_active 2 off : effect_active 2 on" />
+	<map value="0-JOG68" action="effect_active 3 on ? effect_active 3 off : effect_active 3 on" />
+	<map value="0-JOG69" action="effect_active 4 on ? effect_active 4 off : effect_active 4 on" />
+	<map value="0-JOG70" action="effect_active 5 on ? effect_active 5 off : effect_active 5 on" />
+	<map value="0-JOG71" action="effect_active 6 on ? effect_active 6 off : effect_active 6 on" />
+	<map value="0-JOG72" action="param_smaller 0 ? effect_slider 1 1 -2% : effect_slider 1 1 +2%" />
+	<map value="0-JOG73" action="param_smaller 0 ? effect_slider 2 1 -2% : effect_slider 2 1 +2%" />
+	<map value="0-JOG74" action="param_smaller 0 ? effect_slider 3 1 -2% : effect_slider 3 1 +2%" />
+	<map value="0-JOG75" action="param_smaller 0 ? effect_slider 4 1 -2% : effect_slider 4 1 +2%" />
+	<map value="0-JOG76" action="param_smaller 0 ? effect_slider 5 1 -2% : effect_slider 5 1 +2%" />
+	<map value="0-JOG77" action="param_smaller 0 ? effect_slider 6 1 -2% : effect_slider 6 1 +2%" />
+	<map value="0-JOG92" action="param_smaller 0 ? eq_high 0% : eq_high 50%" />
+	<map value="0-JOG93" action="param_smaller 0 ? eq_mid 0% : eq_mid 50%" />
+	<map value="0-JOG94" action="param_smaller 0 ? eq_low 0% : eq_low 50%" />
+	<map value="0-JOG78" action="param_smaller 0 ? eq_high -2% : eq_high +2%" />
+	<map value="0-JOG79" action="param_smaller 0 ? eq_mid -2% : eq_mid +2%" />
+	<map value="0-JOG80" action="param_smaller 0 ? eq_low -2% : eq_low +2%" />
+	<map value="0-JOG95" action="deck 1 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Vocal&apos;" />
+	<map value="0-JOG96" action="deck 1 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Instru&apos;" />
+	<map value="0-JOG97" action="deck 1 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Bass&apos;" />
+	<map value="0-JOG98" action="deck 1 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:MeloRhythm&apos;" />
+	<map value="0-JOG99" action="deck 1 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Vocal&apos;" />
+	<map value="0-JOG100" action="param_smaller 0 ? deck 1 mute_stem &apos;Vocal&apos; on : deck 1 mute_stem &apos;Vocal&apos; off" />
+	<map value="0-JOG101" action="param_smaller 0 ? deck 1 mute_stem &apos;Instru&apos; on : deck 1 mute_stem &apos;Instru&apos; off" />
+	<map value="0-JOG102" action="param_smaller 0 ? deck 1 mute_stem &apos;Bass&apos; on : deck 1 mute_stem &apos;Bass&apos; off" />
+	<map value="0-JOG103" action="param_smaller 0 ? deck 1 mute_stem &apos;Instru&apos; on &amp; deck 1 mute_stem &apos;Bass&apos; on &amp; deck 1 mute_stem &apos;Kick&apos; on &amp; deck 1 mute_stem &apos;HiHat&apos; on : deck 1 mute_stem &apos;Instru&apos; off &amp; deck 1 mute_stem &apos;Bass&apos; off &amp; deck 1 mute_stem &apos;Kick&apos; off &amp; deck 1 mute_stem &apos;HiHat&apos; off" />
+	<map value="0-JOG104" action="param_smaller 0 ? deck 1 mute_stem &apos;Vocal&apos; on : deck 1 mute_stem &apos;Vocal&apos; off" />
+	<map value="0-JOG105" action="deck 2 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Vocal&apos;" />
+	<map value="0-JOG106" action="deck 2 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Instru&apos;" />
+	<map value="0-JOG107" action="deck 2 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Bass&apos;" />
+	<map value="0-JOG108" action="deck 2 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:MeloRhythm&apos;" />
+	<map value="0-JOG109" action="deck 2 padfx &apos;vinylbrake&apos; 1bt 50% 50% &apos;BPF:OFF&apos; &apos;stemfx:Vocal&apos;" />
+	<map value="0-JOG110" action="param_smaller 0 ? deck 2 mute_stem &apos;Vocal&apos; on : deck 2 mute_stem &apos;Vocal&apos; off" />
+	<map value="0-JOG111" action="param_smaller 0 ? deck 2 mute_stem &apos;Instru&apos; on : deck 2 mute_stem &apos;Instru&apos; off" />
+	<map value="0-JOG112" action="param_smaller 0 ? deck 2 mute_stem &apos;Bass&apos; on : deck 2 mute_stem &apos;Bass&apos; off" />
+	<map value="0-JOG113" action="param_smaller 0 ? deck 2 mute_stem &apos;Instru&apos; on &amp; deck 2 mute_stem &apos;Bass&apos; on &amp; deck 2 mute_stem &apos;Kick&apos; on &amp; deck 2 mute_stem &apos;HiHat&apos; on : deck 2 mute_stem &apos;Instru&apos; off &amp; deck 2 mute_stem &apos;Bass&apos; off &amp; deck 2 mute_stem &apos;Kick&apos; off &amp; deck 2 mute_stem &apos;HiHat&apos; off" />
+	<map value="0-JOG114" action="param_smaller 0 ? deck 2 mute_stem &apos;Vocal&apos; on : deck 2 mute_stem &apos;Vocal&apos; off" />
+</mapper>

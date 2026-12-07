@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper device="KEYBOARD" author="Atomix Productions" version="850" date="2026-11-14">
+	<info>https://www.virtualdj.com/manuals/hardware/keyboard/index.html</info>
+	<map value="UNMAPPED" action="search" />
+	<map value="ALT" action="keyboard_shortcuts" name="" />
+	<map value="RIGHT ALT" action="keyboard_shortcuts" name="" />
+	<map value="ALT+2" action="deck left cue_button" name="CUE" />
+	<map value="ALT+3" action="deck left stop_button" name="STOP" />
+	<map value="ALT+4" action="deck left loop_button" name="LOOP" />
+	<map value="ALT+5" action="deck left loop_half" name="Loop /2" />
+	<map value="ALT+6" action="deck left loop_double" name="Loop x2" />
+	<map value="ALT+Q" action="deck left sync" name="SYNC" />
+	<map value="ALT+W" action="deck left pitch_bend +2% 200ms" name="NUDGE LEFT" />
+	<map value="ALT+E" action="deck left pitch_bend -2% 200ms" name="NUDGE RIGHT" />
+	<map value="ALT+R" action="deck left pitch -0.2%" name="PITCH -" />
+	<map value="ALT+T" action="deck left pitch +0.2%" name="PITCH +" />
+	<map value="ALT+Y" action="deck left pitch_reset" name="PITCH RESET" />
+	<map value="ALT+A" action="deck left loop_in" />
+	<map value="ALT+S" action="deck left loop_out" />
+	<map value="ALT+D" action="deck right loop_in" />
+	<map value="ALT+F" action="deck right loop_out" />
+	<map value="ALT+G" action="deck left pad_page +1" name="PAD PAGE" />
+	<map value="ALT+Z" action="deck left pad 5" name="PAD 5" />
+	<map value="ALT+X" action="deck left pad 6" name="PAD 6" />
+	<map value="ALT+C" action="deck left pad 7" name="PAD 7" />
+	<map value="ALT+V" action="deck left pad 8" name="PAD 8" />
+	<map value="ALT+SHIFT+A" action="deck left padshift 1" name="SHIFT_PAD 1" />
+	<map value="ALT+SHIFT+S" action="deck left padshift 2" name="SHIFT_PAD 2" />
+	<map value="ALT+SHIFT+D" action="deck left padshift 3" name="SHIFT_PAD 3" />
+	<map value="ALT+SHIFT+F" action="deck left padshift 4" name="SHIFT_PAD 4" />
+	<map value="ALT+SHIFT+Z" action="deck left padshift 5" name="SHIFT_PAD 5" />
+	<map value="ALT+SHIFT+X" action="deck left padshift 6" name="SHIFT_PAD 6" />
+	<map value="ALT+SHIFT+C" action="deck left padshift 7" name="SHIFT_PAD 7" />
+	<map value="ALT+SHIFT+V" action="deck left padshift 8" name="SHIFT_PAD 8" />
+	<map value="ALT+8" action="deck right cue_button" name="CUE" />
+	<map value="ALT+9" action="deck right stop_button" name="STOP" />
+	<map value="ALT+0" action="deck right loop_button" name="LOOP" />
+	<map value="ALT+=" action="deck right select" />
+	<map value="ALT+U" action="deck right sync" name="SYNC" />
+	<map value="ALT+I" action="deck right pitch_bend +2% 200ms" name="NUDGE LEFT" />
+	<map value="ALT+O" action="deck right pitch_bend -2% 200ms" name="NUDGE RIGHT" />
+	<map value="ALT+P" action="deck right pitch -0.2%" name="PITCH -" />
+	<map value="ALT+[" action="beatjump -1" />
+	<map value="ALT+]" action="beatjump +1" />
+	<map value="ALT+J" action="deck right pad 1" name="PAD 1" />
+	<map value="ALT+K" action="deck right pad 2" name="PAD 2" />
+	<map value="ALT+L" action="deck right pad 3" name="PAD 3" />
+	<map value="ALT+;" action="deck right pad 4" name="PAD 4" />
+	<map value="ALT+&apos;" action="deck right pad_page +1" name="PAD PAGE" />
+	<map value="ALT+M" action="deck right pad 5" name="PAD 5" />
+	<map value="ALT+," action="deck right pad 6" name="PAD 6" />
+	<map value="ALT+/" action="deck right pad 8" name="PAD 8" />
+	<map value="ALT+SHIFT+J" action="deck right padshift 1" name="SHIFT_PAD 1" />
+	<map value="ALT+SHIFT+K" action="deck right padshift 2" name="SHIFT_PAD 2" />
+	<map value="ALT+SHIFT+L" action="deck right padshift 3" name="SHIFT_PAD 3" />
+	<map value="ALT+SHIFT+;" action="deck right padshift 4" name="SHIFT_PAD 4" />
+	<map value="ALT+SHIFT+M" action="deck right padshift 5" name="SHIFT_PAD 5" />
+	<map value="ALT+SHIFT+," action="deck right padshift 6" name="SHIFT_PAD 6" />
+	<map value="ALT+SHIFT+." action="deck right padshift 7" name="SHIFT_PAD 7" />
+	<map value="ALT+SHIFT+/" action="deck right padshift 8" name="SHIFT_PAD 8" />
+	<map value="ALT+BACK" action="mix_now" name="MIX NOW" />
+	<map value="ALT+`" action="off &amp; select" name="SWITCH PFL" />
+	<map value="ALT+SPACE" action="emergency_play" name="EMERGENCY PLAY" />
+	<map value="ALT+LEFT" action="crossfader -10%" name="CROSS &lt;" />
+	<map value="ALT+RIGHT" action="crossfader +10%" name="CROSS &gt;" />
+	<map value="ALT+DOWN" action="browser_window &apos;focus&apos; &amp; list_down
+" />
+	<map value="CTRL+LEFT" action="deck left load" name="LOAD LEFT" />
+	<map value="CTRL+RETURN" action="browser_open_folder" name="SUBFOLDERS" />
+	<map value="CTRL+BACK" action="browser_open_folder" name="SUBFOLDERS" />
+	<map value="CTRL+TAB" action="sideview +1" name="SWITCH SIDEVIEW" />
+	<map value="SHIFT+ESCAPE" action="settings" name="SETTINGS" />
+	<map value="RIGHT SHIFT" action="shift" />
+	<map value="ALT+SHIFT" action="touchwheel_touch while_pressed" />
+	<map value="ALT+B" action="deck left play_button" name="PLAY" />
+	<map value="ALT+N" action="deck right play_button" name="PLAY" />
+	<map value="VOL_UP" action="deck" />
+	<map value="UP" action="pitch +0.02% &amp; repeat 20ms 0ms &amp; pitch +0.02%" name="TEMPO UP (hold)" />
+	<map value="-" action="deck left masterdeck" />
+	<map value="=" action="deck right masterdeck" />
+	<map value="B" action="deck 1 level 0% ? deck 1 level 100% : deck 1 level 0%" name="VOLUME ON/OFF" />
+	<map value="N" action="deck 2 level 0% ? deck 2 level 100% : deck 2 level 0%" name="VOLUME ON/OFF" />
+	<map value="A" action="deck left loop_in" />
+	<map value="S" action="deck left loop_out" />
+	<map value="D" action="deck right loop_in" />
+	<map value="F" action="deck right loop_out" />
+	<map value="RIGHT" action="browser_window +1
+" />
+	<map value="CTRL+END" action="browser_window &apos;folders,songs&apos;
+" />
+	<map value="CTRL+UP" action="browser_scroll +1" />
+	<map value="CTRL+DOWN" action="browser_scroll -1" />
+	<map value="CTRL+RIGHT" action="deck right load" name="LOAD RIGHT" />
+	<map value="SHIFT+UP" action="touchwheel_touch while_pressed" />
+	<map value="ALT+Right Ctrl" action="touchwheel_touch while_pressed" />
+	<map value="3" action="var &apos;$eqkeys&apos; ? eq_low 0% ? eq_low 50% : eq_low 0% : nothing" name="PAD 3 / LOW KILL" />
+	<map value="ALT+Alt" action="touchwheel_touch while_pressed" />
+	<map value="ALT+UP" action="seek +0.04" />
+	<map value="DOWN" action="pitch -0.02% &amp; repeat 20ms 0ms &amp; pitch -0.02%" name="TEMPO DOWN (hold)" />
+	<map value="ALT+-" action="deck left select" />
+	<map value="]" action="beatjump +8" />
+	<map value="[" action="beatjump -8" />
+	<map value="1" action="var &apos;$eqkeys&apos; ? eq_high 0% ? eq_high 50% : eq_high 0% : nothing" name="PAD 1 / HIGH KILL" />
+	<map value="2" action="var &apos;$eqkeys&apos; ? eq_mid 0% ? eq_mid 50% : eq_mid 0% : nothing" name="PAD 2 / MID KILL" />
+	<map value="4" action="var &apos;$eqkeys&apos; ? pad 4 : nothing" name="PAD 4 / ACAPELLA BRAKE" />
+	<map value="5" action="var &apos;$eqkeys&apos; ? pad 8 : nothing" name="PAD 8 / INSTRUMENTAL BRAKE" />
+	<map value="\" action="pad_page
+" />
+	<map value="Q" action="effect_active 1" />
+	<map value="W" action="effect_active 2" />
+	<map value="E" action="effect_active 3" />
+	<map value="R" action="effect_active 4" />
+	<map value="T" action="effect_active 5" />
+	<map value="Y" action="effect_active 6" />
+	<map value="O" action="sync" />
+	<map value="`" action="sync" />
+	<map value="F1" action="pitch_reset" />
+	<map value="F2" action="key_move -1" name="KEY -1" />
+	<map value="F3" action="key_move +1" name="KEY +1" />
+	<map value="F5" action="hot_cue 1" name="HOT CUE 1" />
+	<map value="F6" action="hot_cue 2" name="HOT CUE 2" />
+	<map value="F7" action="hot_cue 3" name="HOT CUE 3" />
+	<map value="F8" action="hot_cue 4" name="HOT CUE 4" />
+	<map value="CTRL+F5" action="delete_cue 1" name="DELETE HOT CUE 1" />
+	<map value="CTRL+F6" action="delete_cue 2" name="DELETE HOT CUE 2" />
+	<map value="CTRL+F7" action="delete_cue 3" name="DELETE HOT CUE 3" />
+	<map value="CTRL+F8" action="delete_cue 4" name="DELETE HOT CUE 4" />
+	<map value="L" action="cue_button" name="CUE" />
+	<map value=";" action="filter -1% &amp; repeat 20ms 0ms &amp; filter -1%" />
+	<map value="&apos;" action="filter +1% &amp; repeat 20ms 0ms &amp; filter +1%" />
+	<map value="." action="deck right play_button" name="PLAY" />
+	<map value="PAGE.UP" action="level +1% &amp; repeat 20ms 0ms &amp; level +1%" name="VOLUME UP" />
+	<map value="PAGE.DOWN" action="level -1% &amp; repeat 20ms 0ms &amp; level -1%" name="VOLUME DOWN" />
+	<map value="F11" action="setting &quot;rhythmZoom&quot; +10% &amp; repeat 120ms 0ms &amp; setting &quot;rhythmZoom&quot; +10%" />
+	<map value="F12" action="setting &quot;rhythmZoom&quot; -10% &amp; repeat 120ms 0ms &amp; setting &quot;rhythmZoom&quot; -10%" />
+	<map value="G" action="loop_half" />
+	<map value="H" action="loop_double" />
+	<map value="F10" action="hot_cue 6" />
+	<map value="7" action="hot_cue 7" />
+	<map value="8" action="hot_cue 8" />
+	<map value="9" action="hot_cue 9" />
+	<map value="0" action="hot_cue 10" />
+	<map value="CTRL+0" action="delete_cue 10" />
+	<map value="CTRL+9" action="delete_cue 9" />
+	<map value="CTRL+8" action="delete_cue 8" />
+	<map value="CTRL+7" action="delete_cue 7" />
+	<map value="CTRL+F9" action="delete_cue 5" />
+	<map value="CTRL+F10" action="delete_cue 6" />
+	<map value="END" action="reverse" />
+	<map value="F9" action="hot_cue 5" />
+	<map value="U" action="up ? repeat_stop &apos;bgscratch&apos; &amp; effect_active &apos;Beat Grid&apos; off : effect_active &apos;Beat Grid&apos; on &amp; repeat_start_instant &apos;bgscratch&apos; 1bt &amp; scratch_dna &apos;Ca.&apos;" name="BEAT GRID + SCRATCH EVERY BEAT (hold)" />
+	<map value="I" action="up ? repeat_stop &apos;bgscratch&apos; &amp; effect_active &apos;Beat Grid&apos; off : effect_active &apos;Beat Grid&apos; on &amp; repeat_start_instant &apos;bgscratch&apos; 1bt &amp; scratch_dna &apos;CaCaCaCa.&apos;" name="BEAT GRID + 4 QUICK SCRATCHES A BEAT (hold)" />
+	<map value="Z" action="deck left play_button" name="PLAY" />
+	<map value="P" action="reverse" />
+</mapper>
