@@ -175,7 +175,13 @@ function Invoke-Start {
     $exe = Find-LoopMidi
     if (-not $exe) {
         Say 'loopMIDI is not installed. Installing (Windows will ask for admin)...' 'Yellow'
-        try { Start-Process (Join-Path $KitRoot 'installers\loopMIDISetup.exe') -Wait } catch {}
+        $setup = Join-Path $KitRoot 'installers\loopMIDISetup.exe'
+        if (-not (Test-Path $setup)) {   # not in the GitHub copy: get it from its maker
+            Say 'loopMIDI is needed. Opening its download page: install it, then run START again.' 'Yellow'
+            Start-Process 'https://www.tobias-erichsen.de/software/loopmidi.html'
+            return 1
+        }
+        try { Start-Process $setup -Wait } catch {}
         $exe = Find-LoopMidi
         if (-not $exe) { Say 'loopMIDI install cancelled or failed - run START again.' 'Red'; return 1 }
     }

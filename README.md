@@ -10,7 +10,9 @@ Made for the AULA F75, and works with any keyboard whose knob changes the Window
 ## Start in 3 steps
 
 1. **Double-click `START.cmd`** and wait for `Ready!`.
-   The first time on a PC it installs loopMIDI (click **Yes** on the admin prompt), then run START again.
+   The first time on a PC it needs loopMIDI: the USB kit installs it (click **Yes** on the admin prompt);
+   a copy downloaded from GitHub opens [loopMIDI's download page](https://www.tobias-erichsen.de/software/loopmidi.html) instead.
+   Install it, then run START again.
 2. **Open VirtualDJ or rekordbox.** The knob follows whichever one is in front.
 3. **First time only, in the app:**
    - **VirtualDJ:** close it before START so START can set it up. Then
